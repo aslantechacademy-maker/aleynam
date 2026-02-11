@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+
+        .loading-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-heart {
+            font-size: 80px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.5em;
+            margin-top: 30px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.2); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        /* Hero Section with Parallax */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path fill="%23ffffff" fill-opacity="0.05" d="M0,192L48,176C96,160,192,128,288,128C384,128,480,160,576,165.3C672,171,768,149,864,144C960,139,1056,149,1152,149.3C1248,149,1344,139,1392,133.3L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>') repeat-x;
+            animation: wave 20s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { background-position: 0 0; }
+            100% { background-position: 1200px 0; }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: float-particle 15s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.8em;
+            font-weight: 300;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            background: #fff;
+            padding: 120px 20px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            color: #c41e3a;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #c41e3a, transparent);
+        }
+
+        .section-header p {
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 30px;
+            font-weight: 300;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #f093fb, #f5576c);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 80px;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 80px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 80px rgba(196, 30, 58, 0.2);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #f093fb;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -57px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -57px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #c41e3a;
+            margin-bottom: 15px;
+        }
+
+        .timeline-text {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+
+        /* Photo Gallery with Hover Effects */
+        .gallery-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 120px 20px;
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+     .gallery-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Fotoğrafın tamamı görünsün, kırpılmasın */
+    display: block;
+}
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(196, 30, 58, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            color: white;
+            font-size: 1.3em;
+            font-weight: 600;
+            transform: translateY(20px);
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Dreams Section with Cards */
+        .dreams-section {
+            background: #fff;
+            padding: 120px 20px;
+        }
+
+        .dreams-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 60px;
+        }
+
+        .dreams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .dream-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dream-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .dream-card:hover::before {
+            left: 100%;
+        }
+
+        .dream-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 30px 80px rgba(196, 30, 58, 0.2);
+        }
+
+        .dream-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .dream-card:nth-child(2) .dream-icon { animation-delay: 0.2s; }
+        .dream-card:nth-child(3) .dream-icon { animation-delay: 0.4s; }
+        .dream-card:nth-child(4) .dream-icon { animation-delay: 0.6s; }
+
+        .dream-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: #c41e3a;
+            margin-bottom: 15px;
+        }
+
+        .dream-desc {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        /* Final Proposal Section */
+        .proposal-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 150px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proposal-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .proposal-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 80px 60px;
+            border-radius: 30px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .proposal-roses {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.1); filter: brightness(1.2); }
+        }
+
+        .proposal-question {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            color: #c41e3a;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .proposal-message {
+            font-size: 1.4em;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .proposal-submessage {
+            font-size: 1.2em;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 50px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 25px 60px;
+            font-size: 1.6em;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: 3px solid transparent;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.15) rotate(-2deg);
+            box-shadow: 0 25px 60px rgba(17, 153, 142, 0.5);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #868f96 0%, #596164 100%);
+            color: white;
+            border: 3px solid transparent;
+        }
+
+        /* Celebration Overlay */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration-box {
+            background: white;
+            padding: 80px 60px;
+            border-radius: 40px;
+            text-align: center;
+            max-width: 700px;
+            animation: celebratePop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 50px 150px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes celebratePop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .celebration-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            color: #c41e3a;
+            margin-bottom: 20px;
+        }
+
+        .celebration-box p {
+            font-size: 1.6em;
+            color: #666;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .celebration-emoji {
+            font-size: 120px;
+            margin: 30px 0;
+            animation: rotate 2s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+
+        /* Fireworks Effect */
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #f093fb;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10001;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.5em;
+                padding: 0 20px;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2em;
+                padding: 0 20px;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 80px !important;
+                padding-right: 20px !important;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -57px;
+            }
+
+            .timeline-content {
+                padding: 30px 20px;
+            }
+
+            .timeline-icon {
+                font-size: 50px;
+            }
+
+            .timeline-title {
+                font-size: 1.5em;
+            }
+
+            .section-header h2 {
+                font-size: 2.2em;
+                padding: 0 20px;
+            }
+
+            .section-header p {
+                font-size: 1.1em;
+                padding: 0 20px;
+            }
+
+            .proposal-question {
+                font-size: 2em;
+                padding: 0 10px;
+            }
+
+            .proposal-message {
+                font-size: 1.2em;
+                padding: 0 10px;
+            }
+
+            .proposal-submessage {
+                font-size: 1.1em;
+            }
+
+            .proposal-box {
+                padding: 60px 30px;
+                margin: 0 20px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 20px 40px;
+                font-size: 1.3em;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 0 20px;
+            }
+
+            .gallery-item {
+                height: 300px;
+            }
+
+            .dreams-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 20px;
+            }
+
+            .dream-card {
+                padding: 30px 20px;
+            }
+
+            .celebration-box {
+                padding: 60px 30px;
+                margin: 0 20px;
+            }
+
+            .celebration-box h2 {
+                font-size: 2.5em;
+            }
+
+            .celebration-box p {
+                font-size: 1.3em;
+            }
+
+            .celebration-emoji {
+                font-size: 90px;
+            }
+
+            .timeline-section,
+            .gallery-section,
+            .dreams-section {
+                padding: 80px 20px;
+            }
+
+            .section-header {
+                margin-bottom: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero .subtitle {
+                font-size: 1em;
+            }
+
+            .section-header h2 {
+                font-size: 1.8em;
+            }
+
+            .proposal-question {
+                font-size: 1.6em;
+            }
+
+            .proposal-roses {
+                font-size: 60px;
+            }
+
+            .btn {
+                font-size: 1.1em;
+                padding: 18px 30px;
+            }
+
+            .timeline-content {
+                padding: 25px 15px;
+            }
+
+            .dream-icon {
+                font-size: 60px;
+            }
+
+            .gallery-item {
+                height: 250px;
+            }
+        }
+
+        /* Music Control Button */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+            transition: all 0.3s ease;
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.6);
+        }
+
+        .music-control.playing {
+            animation: musicPulse 2s ease-in-out infinite, spin 3s linear infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+            }
+            50% {
+                box-shadow: 0 15px 40px rgba(196, 30, 58, 0.7), 0 0 0 10px rgba(196, 30, 58, 0.1);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 768px) {
+            .music-control {
+                width: 60px;
+                height: 60px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-heart">💕</div>
+        <div class="loading-text">Sana özel bir şey hazırlanıyor...</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>Merhaba Güzel kızım 💕</h1>
+            <p class="subtitle">Görmeni istediğim çok özel şeyler var...</p>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('timeline').scrollIntoView()">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-header">
+            <h2>Bizim Hikayemiz</h2>
+            <p>Seninle yaşadığım her an, kalbimde özel bir yere sahip...</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">💫</div>
+                    <h3 class="timeline-title">İlk Karşılaşma</h3>
+                    <p class="timeline-text">Seni ilk gördüğümde dünya durdu sanki. Gözlerindeki ışıltı, gülümsemendeki samimiyet... O an anladım, sen farklısın.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">❤️</div>
+                    <h3 class="timeline-title">İlk Sohbetimiz</h3>
+                    <p class="timeline-text">Seninle konuşmak asla bitmesini istemediğim bir yolculuktu. Her kelimen, her gülüşün bana ait gibiydi.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">🌹</div>
+                    <h3 class="timeline-title">Birlikte Geçirdiğimiz Zamanlar</h3>
+                    <p class="timeline-text">Her an, her dakika seninle daha özeldi. Sabaha kadar süren sohbetler, birlikte güldüğümüz anlar, paylaştığımız her şey...</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">💔</div>
+                    <h3 class="timeline-title">Bir Aylık Ara</h3>
+                    <p class="timeline-text">Bu süreçte seni ne kadar çok özlediğimi, hayatımda ne kadar önemli bir yere sahip olduğunu anladım. Sen bensiz, ben sensiz eksik kaldık. Lütfen beni sensiz bırakma</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">✨</div>
+                    <h3 class="timeline-title">Şimdi</h3>
+                    <p class="timeline-text">Ve şimdi, seninle tekrar birlikte olmak için buradayım. Çünkü sen benim için çok özelsin ve seninle her anı yaşamak istiyorum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="section-header">
+            <h2 style="color: white;">Unutulmaz Anlarımız</h2>
+            <p style="color: rgba(255,255,255,0.9);">Seninle yaşadığım her an hayatımın en mutlu günleri </p>
+        </div>
+
+      <div class="gallery-grid">
+    <div class="gallery-item">
+        <div class="gallery-image">
+            <img src="img/1.jpeg" alt="Fotoğraf 1">
+        </div>
+    </div>
+    <div class="gallery-item">
+        <div class="gallery-image">
+            <img src="img/2.jpeg" alt="Fotoğraf 2">
+        </div>
+    </div>
+    <div class="gallery-item">
+        <div class="gallery-image">
+            <img src="img/3.jpeg" alt="Fotoğraf 3">
+        </div>
+    </div>
+    <div class="gallery-item">
+        <div class="gallery-image">
+            <img src="img/4.jpeg" alt="Fotoğraf 4">
+        </div>
+    </div>
+    <div class="gallery-item">
+        <div class="gallery-image">
+            <img src="img/5.jpeg" alt="Fotoğraf 5">
+        </div>
+    </div>
+    <div class="gallery-item">
+        <div class="gallery-image">
+            <img src="img/6.jpeg" alt="Fotoğraf 6">
+        </div>
+    </div>
+</div>
+
+    </section>
+
+    <!-- Dreams Section -->
+    <section class="dreams-section">
+        <div class="section-header">
+            <h2>Seninle Kuracağımız Hayaller</h2>
+            <p>Geleceğimiz, beraber yazacağımız en güzel hikaye olacak...</p>
+        </div>
+
+        <div class="dreams-container">
+            <div class="dreams-grid">
+                <div class="dream-card">
+                    <div class="dream-icon">✈️</div>
+                    <h3 class="dream-title">Dünyayı Keşfedelim</h3>
+                    <p class="dream-desc">Seninle görmek istediğim sayısız yer var. Paris, Roma, Tokyo... Her şehir, her an seninle daha anlamlı.</p>
+                </div>
+
+                <div class="dream-card">
+                    <div class="dream-icon">🏡</div>
+                    <h3 class="dream-title">Yuva Kuralım</h3>
+                    <p class="dream-desc">Birlikte kahvaltı yapacağımız, hayaller kuracağımız, birbirimize sarılacağımız sıcacık bir evimiz olsun.</p>
+                </div>
+
+                <div class="dream-card">
+                    <div class="dream-icon">🌟</div>
+                    <h3 class="dream-title">Birlikte Büyüyelim</h3>
+                    <p class="dream-desc">Hayallerimizi gerçekleştirelim, birbirimizin en büyük destekçisi olalım, her adımı birlikte atalım.</p>
+                </div>
+
+                <div class="dream-card">
+                    <div class="dream-icon">💑</div>
+                    <h3 class="dream-title">Her Gün Aşık Olalım</h3>
+                    <p class="dream-desc">Her sabah sana yeniden aşık olacağım. Her gün seni daha çok seveceğim. Bu benim sözüm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proposal Section -->
+    <section class="proposal-section">
+        <div class="proposal-box">
+            <div class="proposal-roses">🌹💕🌹</div>
+            <h2 class="proposal-question">Tekrar Sevgilim Olur Musun?</h2>
+            <p class="proposal-message">
+               Bu bir ay bana çok net bir şeyi gösterdi: Ben seni düşündüğümden bile daha çok seviyorum. Ayrı kalmak, içimdeki duyguları azaltmadı, tam tersine ne kadar değerli olduğunu daha iyi anlamamı sağladı.
+Seni düşündükçe gülüşün geliyor aklıma, konuşurken verdiğin o sıcaklık… Yanında olduğumda kendimi daha sakin, daha iyi, huzurlu hissediyorum çünkü sen benim için zaten özelsin.
+
+Bu süreçte kendime de baktım, nerede eksik kaldım, nerede daha iyi olabilirdim diye düşündüm. Mükemmel değilim ama seni kaybetmeyi göze alacak biri de değilim. Daha dikkatli, daha özenli, daha çok sahip çıkan biri olmak istiyorum.
+
+Sana karşı hislerim hiç değişmedi. Ben seni gerçekten çok seviyorum ve sensiz yapamadığımı anladım. Eğer sen de istersen, daha güzel ve daha sağlam bir şekilde yeniden başlayalım. Kalbim hâlâ seni seçiyor. Benimle tekrar sevgili olur musun?
+            </p>
+            <p class="proposal-submessage">
+                Seninle mutlu olmak istiyorum... 💕
+            </p>
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="sayYes()">EVET! 💕</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="runAway()" onclick="cantSayNo()">Hayır</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-box">
+            <div class="celebration-emoji">🎉</div>
+            <h2>Seni Çok ama Çok Seviyorum💕</h2>
+            <p>Bana geliyorsunn Güzelim</p>
+            <p style="font-style: italic;">Mesajını göndermeni sabırsızlıkla bekliyorum! 💕</p>
+            <div class="celebration-emoji">💑</div>
+        </div>
+    </div>
+
+    <!-- Music Control Button -->
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">
+        🎵
+    </button>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="musıc/Yalın - Her Şey Sensin (Official Video) [v1PciHjcsAk]_[cut_20sec].mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = '🎵';
+                musicBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.innerHTML = '🔊';
+                musicBtn.classList.add('playing');
+                isPlaying = true;
+            }
+        }
+
+        // Auto play music on first interaction
+        document.addEventListener('click', function autoPlay() {
+            if (!isPlaying) {
+                music.play();
+                musicBtn.innerHTML = '🔊';
+                musicBtn.classList.add('playing');
+                isPlaying = true;
+            }
+            document.removeEventListener('click', autoPlay);
+        }, { once: true });
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('fade-out');
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 1000);
+            }, 2000);
+        });
+
+        // Create Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Timeline Scroll Animation
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Yes Button - WhatsApp Redirect
+        function sayYes() {
+            const celebration = document.getElementById('celebration');
+            celebration.style.display = 'flex';
+            
+            // Create Fireworks
+            createFireworks();
+            
+            // Redirect to WhatsApp after 2 seconds
+            setTimeout(() => {
+                const phoneNumber = '905382616437';
+                const message = 'Seninle mutlu olmak istiyorum 💕';
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                window.location.href = whatsappUrl;
+            }, 2500);
+        }
+
+        // No Button - Run Away
+        function runAway() {
+            const btn = document.getElementById('noBtn');
+            const container = document.querySelector('.proposal-box');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width - 100;
+            const maxY = containerRect.height - btnRect.height - 100;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.position = 'absolute';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.transition = 'all 0.3s ease';
+        }
+
+        function cantSayNo() {
+            alert('Hayır seçeneği yok ki! 😊 Sadece EVET var! 💕');
+        }
+
+        // Fireworks Effect
+        function createFireworks() {
+            const colors = ['#f093fb', '#f5576c', '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * window.innerWidth + 'px';
+                    firework.style.top = Math.random() * window.innerHeight + 'px';
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    document.body.appendChild(firework);
+                    
+                    // Animate firework
+                    let scale = 1;
+                    let opacity = 1;
+                    const interval = setInterval(() => {
+                        scale += 0.5;
+                        opacity -= 0.05;
+                        firework.style.transform = `scale(${scale})`;
+                        firework.style.opacity = opacity;
+                        
+                        if (opacity <= 0) {
+                            clearInterval(interval);
+                            firework.remove();
+                        }
+                    }, 50);
+                }, i * 50);
+            }
+            
+            // Confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 30);
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            const emojis = ['💕', '❤️', '💖', '🌹', '✨', '💫', '⭐'];
+            confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            confetti.style.zIndex = '10002';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+            
+            let pos = -50;
+            let rotation = 0;
+            const fall = setInterval(() => {
+                if (pos > window.innerHeight) {
+                    clearInterval(fall);
+                    confetti.remove();
+                } else {
+                    pos += 3;
+                    rotation += 5;
+                    confetti.style.top = pos + 'px';
+                    confetti.style.transform = `rotate(${rotation}deg)`;
+                }
+            }, 20);
+        }
+
+        // Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            document.querySelector('.hero-content').style.transform = 
+                `translate(${moveX}px, ${moveY}px)`;
+        });
+    </script>
+</body>
+</html>
